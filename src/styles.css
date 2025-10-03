@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* default theme colors - much better contrast */
+  --bg: #0f172a;
+  --bg-secondary: #1e293b;
+  --card: #1e293b;
+  --card-hover: #334155;
+  --accent: #f43f5e;
+  --accent-hover: #fb7185;
+  --text-primary: #ffffff;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: rgba(148, 163, 184, 0.2);
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Teal theme */
+:root[data-theme="teal"] {
+  --bg: #0a1f1f;
+  --bg-secondary: #134e4a;
+  --card: #134e4a;
+  --card-hover: #0f766e;
+  --accent: #14b8a6;
+  --accent-hover: #2dd4bf;
+  --text-primary: #ffffff;
+  --text-secondary: #5eead4;
+  --text-muted: #2dd4bf;
+  --border: rgba(45, 212, 191, 0.2);
+}
+
+/* Purple theme */
+:root[data-theme="purple"] {
+  --bg: #1e1b4b;
+  --bg-secondary: #312e81;
+  --card: #312e81;
+  --card-hover: #4338ca;
+  --accent: #a855f7;
+  --accent-hover: #c084fc;
+  --text-primary: #ffffff;
+  --text-secondary: #c4b5fd;
+  --text-muted: #a78bfa;
+  --border: rgba(196, 181, 253, 0.2);
+}
+
+* { box-sizing: border-box; }
+html,body,#root{height:100%;}
+html, body {
+  background: var(--bg);
+}
+body{
+  font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+/* small helpers used in the app */
+.page-padding { padding-left: 1.5rem; padding-right: 1.5rem; }
+
+/* smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* better link styles */
+a {
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+/* subtle svg pattern background */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:-1;
+  background-image: radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size:20px 20px;
+}
+
+/* simple focus style */
+:focus{outline:2px solid rgba(255,255,255,0.08);outline-offset:2px}
+
+/* small fade in animation used for text blocks */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fade-in-up{animation:fadeInUp .6s ease forwards}
+
+/* Better select dropdown styling */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%23cbd5e1' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+  background-position: right 0.5rem center;
+  background-repeat: no-repeat;
+  background-size: 1.5em 1.5em;
+  padding-right: 2.5rem;
+}
+
+select option {
+  background: var(--card);
+  color: var(--text-primary);
+  padding: 0.5rem;
+}
+
+/* Custom bento grid layout for skills */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1rem;
+  grid-auto-rows: 120px;
+}
+
+.bento-item-1 { grid-column: span 2; grid-row: span 2; }
+.bento-item-2 { grid-column: span 2; grid-row: span 1; }
+.bento-item-3 { grid-column: span 2; grid-row: span 1; }
+.bento-item-4 { grid-column: span 3; grid-row: span 1; }
+.bento-item-5 { grid-column: span 3; grid-row: span 1; }
+.bento-item-6 { grid-column: span 6; grid-row: span 1; }
+
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 100px;
+  }
+  .bento-item-1,
+  .bento-item-2,
+  .bento-item-3,
+  .bento-item-4,
+  .bento-item-5,
+  .bento-item-6 {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+}
+
+/* Grain texture overlay for unique aesthetic */
+.grain-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Animated gradient border */
+@keyframes rotate-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-border {
+  position: relative;
+  background: linear-gradient(90deg, var(--accent), #7c3aed, var(--accent));
+  background-size: 200% 200%;
+  animation: rotate-gradient 3s ease infinite;
+}
+
+/* Normal cursor styles */
+@media (pointer: fine) {
+  * {
+    cursor: auto;
+  }
+
+  a, button, [role='button'] {
+    cursor: pointer;
+  }
+}
+
+/* Brutalist-inspired asymmetric borders */
+.brutalist-border-left {
+  border-left: 4px solid var(--accent);
+  position: relative;
+}
+
+.brutalist-border-left::before {
+  content: '';
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 2px;
+  height: 30%;
+  background: var(--accent);
+  opacity: 0.3;
+}
